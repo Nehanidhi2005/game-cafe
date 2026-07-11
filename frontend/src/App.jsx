@@ -22,51 +22,80 @@
 // at it first if you want to see the target UI, then delete it and show the
 // real sessions (active ones on top, completed ones below).
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import SessionCard from './components/SessionCard';
 
-// 🗑️ FAKE DATA — delete this after you fetch real sessions.
-// It only exists to show you how the final UI should look:
-// one active card, one completed card with Gold, one completed card with no badge.
-const EXAMPLE_SESSIONS = [
-  {
-    id: 'example-1',
-    playerName: 'Ravi (example — active)',
-    elapsedMinutes: 42,
-    status: 'active',
-    badges: ['Bronze'],
-  },
-  {
-    id: 'example-2',
-    playerName: 'Priya (example — completed)',
-    elapsedMinutes: 85,
-    status: 'completed',
-    badges: ['Bronze', 'Silver', 'Gold'],
-  },
-  {
-    id: 'example-3',
-    playerName: 'Arjun (example — no badge)',
-    elapsedMinutes: 12,
-    status: 'completed',
-    badges: [],
-  },
-];
-
 export default function App() {
-  // TODO 1: create a state for the player name input.
-  //         The JSX below expects it to be called `playerName` / `setPlayerName`.
+  const [playerName, setPlayerName] = useState('');
+  const [sessions, setSessions] = useState([]);
 
-  // TODO 1: create a state for the sessions list (the JSX calls it `sessions`),
-  //         then fetch GET /sessions every 1 second to keep it updated.
+  // Fetch all sessions from the server
+  const fetchSessions = async () => {
+    try {
+      const response = await fetch('/sessions');
+      if (response.ok) {
+        const data = await response.json();
+        setSessions(data);
+      }
+    } catch (error) {
+      console.error('Failed to fetch sessions:', error);
+    }
+  };
 
-  // TODO 2: create a function called startSession
-  //         -> POST /sessions/start with { playerName }
+  // Poll GET /sessions every 1 second
+  useEffect(() => {
+    fetchSessions(); // initial load
+    const interval = setInterval(fetchSessions, 1000);
+    return () => clearInterval(interval);
+  }, []);
 
-  // TODO 3: create a function called stopSession(id)
-  //         -> POST /sessions/:id/stop
+  // Create a new session
+  const startSession = async () => {
+    if (!playerName.trim()) return;
+    try {
+      const response = await fetch('/sessions/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ playerName: playerName.trim() }),
+      });
+      if (response.ok) {
+        setPlayerName('');
+        fetchSessions();
+      }
+    } catch (error) {
+      console.error('Failed to start session:', error);
+    }
+  };
 
-  // TODO 4: create a function called addTime(id, minutes)
-  //         -> POST /sessions/:id/add-time with { minutes }
+  // Stop a session
+  const stopSession = async (id) => {
+    try {
+      const response = await fetch(`/sessions/${id}/stop`, {
+        method: 'POST',
+      });
+      if (response.ok) {
+        fetchSessions();
+      }
+    } catch (error) {
+      console.error('Failed to stop session:', error);
+    }
+  };
+
+  // Add time to a session
+  const addTime = async (id, minutes) => {
+    try {
+      const response = await fetch(`/sessions/${id}/add-time`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ minutes }),
+      });
+      if (response.ok) {
+        fetchSessions();
+      }
+    } catch (error) {
+      console.error('Failed to add time:', error);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gray-50 px-4 py-8">

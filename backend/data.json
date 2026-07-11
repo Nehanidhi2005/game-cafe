@@ -1,1 +1,57 @@
-[]
+[
+  {
+    "id": "8112ef32-c2e2-45e9-8c49-c9a83827899e",
+    "playerName": "neha",
+    "elapsedMinutes": 7,
+    "status": "completed",
+    "badges": []
+  },
+  {
+    "id": "5d853aec-d62d-4b94-8c29-3229659e318e",
+    "playerName": "nisha",
+    "elapsedMinutes": 12,
+    "status": "completed",
+    "badges": []
+  },
+  {
+    "id": "f4918228-b14a-4d1c-8f5e-4892189113cd",
+    "playerName": "abc",
+    "elapsedMinutes": 16,
+    "status": "completed",
+    "badges": []
+  },
+  {
+    "id": "144a3061-fb71-4d07-b9e4-7ac07817af8f",
+    "playerName": "xyz",
+    "elapsedMinutes": 2,
+    "status": "completed",
+    "badges": []
+  },
+  {
+    "id": "e54e9200-7900-49f1-8d0f-676375d891e9",
+    "playerName": "Alice",
+    "elapsedMinutes": 42,
+    "status": "completed",
+    "badges": [
+      "Bronze"
+    ]
+  },
+  {
+    "id": "a4d5524a-c725-408f-81ea-d3313a800ab9",
+    "playerName": "bro",
+    "elapsedMinutes": 19,
+    "status": "completed",
+    "badges": []
+  },
+  {
+    "id": "79acadd7-b699-42f9-983b-6228d76933e5",
+    "playerName": "bbb",
+    "elapsedMinutes": 71,
+    "status": "completed",
+    "badges": [
+      "Bronze",
+      "Silver",
+      "Gold"
+    ]
+  }
+]
