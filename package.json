@@ -1,0 +1,12 @@
+{
+  "name": "game-cafe-backend",
+  "version": "1.0.0",
+  "description": "Game cafe backend router",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
